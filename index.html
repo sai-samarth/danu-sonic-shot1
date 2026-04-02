@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speed Runner - 2D Platformer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+    
+    <div id="start-screen" class="screen">
+      <h1>Speed Runner</h1>
+      <p class="tagline">A Sonic-inspired Platformer</p>
+      <div class="instructions">
+        <p><strong>Controls:</strong></p>
+        <p>← → or A/D : Move</p>
+        <p>SPACE or W or ↑ : Jump</p>
+        <p>Hold jump for higher leaps!</p>
+      </div>
+      <button id="start-btn">START GAME</button>
+    </div>
+    
+    <div id="hud" class="hidden">
+      <div class="hud-item">
+        <span class="hud-label">RINGS</span>
+        <span id="ring-count" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span id="time-display" class="hud-value">0:00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="score-display" class="hud-value">0</span>
+      </div>
+    </div>
+    
+    <div id="game-over-screen" class="screen hidden">
+      <h2 id="game-over-title">GAME OVER</h2>
+      <div class="stats">
+        <p>Rings: <span id="final-rings">0</span></p>
+        <p>Score: <span id="final-score">0</span></p>
+        <p>Time: <span id="final-time">0:00</span></p>
+      </div>
+      <button id="restart-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>

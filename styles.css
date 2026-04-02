@@ -1,0 +1,236 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+#game-container {
+  position: relative;
+  width: 960px;
+  height: 540px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(94, 129, 172, 0.3);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 60%, #90EE90 60%, #228B22 100%);
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+  color: white;
+  text-align: center;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#start-screen h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #00d4ff, #7b2cbf, #ff006e);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+  text-shadow: none;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font-size: 1.3rem;
+  color: #a0a0a0;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.instructions {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.instructions p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #ccc;
+}
+
+.instructions strong {
+  color: #00d4ff;
+  font-size: 1.1rem;
+}
+
+button {
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#start-btn, #restart-btn {
+  background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+#start-btn:hover, #restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 212, 255, 0.6);
+}
+
+#start-btn:active, #restart-btn:active {
+  transform: translateY(0);
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.hud-item {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  color: #888;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.hud-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+#ring-count {
+  color: #ffd700;
+}
+
+#time-display {
+  color: #00d4ff;
+}
+
+#score-display {
+  color: #ff6b6b;
+}
+
+/* Game Over Screen */
+#game-over-screen h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+#game-over-screen h2.win {
+  color: #4ade80;
+}
+
+#game-over-screen h2.lose {
+  color: #ef4444;
+}
+
+.stats {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.5rem 3rem;
+  margin-bottom: 2rem;
+}
+
+.stats p {
+  font-size: 1.2rem;
+  margin: 0.8rem 0;
+  color: #ccc;
+}
+
+.stats span {
+  color: white;
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  #game-container {
+    width: 100vw;
+    height: 56.25vw;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  #start-screen h1 {
+    font-size: 2.5rem;
+  }
+  
+  .instructions {
+    padding: 1rem 1.5rem;
+  }
+  
+  .hud-item {
+    padding: 0.4rem 0.8rem;
+    min-width: 60px;
+  }
+  
+  .hud-value {
+    font-size: 1.1rem;
+  }
+}
